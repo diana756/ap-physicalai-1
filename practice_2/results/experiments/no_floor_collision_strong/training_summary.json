@@ -1,0 +1,7 @@
+{
+  "experiment": "no_floor_collision_strong",
+  "training_time_seconds": 1468.28,
+  "training_time_minutes": 24.47,
+  "final_checkpoint": "model_1000.pt",
+  "max_iters": 1001
+}

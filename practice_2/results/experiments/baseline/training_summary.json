@@ -1,0 +1,7 @@
+{
+  "experiment": "baseline",
+  "training_time_seconds": 1551.46,
+  "training_time_minutes": 25.86,
+  "final_checkpoint": "model_1000.pt",
+  "max_iters": 1001
+}

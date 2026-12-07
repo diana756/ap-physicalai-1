@@ -1,0 +1,7 @@
+{
+  "experiment": "qpos_strong",
+  "training_time_seconds": 1311.96,
+  "training_time_minutes": 21.87,
+  "final_checkpoint": "model_1000.pt",
+  "max_iters": 1001
+}

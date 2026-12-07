@@ -1,53 +1,53 @@
-"""Общий конфиг среды и RSL-RL для PandaPickCube.
 
-Импортируется из train.py и inference.py — изменения здесь
-автоматически применяются к обоим скриптам.
-"""
+"""Общий конфиг среды и RSL-RL для PandaPickCube."""
 
 from mujoco_playground.config import manipulation_params
 
 ENV_NAME = "PandaPickCube"
 
-# Гиперпараметры сети (меняйте здесь)
-ACTOR_HIDDEN_DIMS  = [512, 256, 128]
+# Гиперпараметры сети
+ACTOR_HIDDEN_DIMS = [512, 256, 128]
 CRITIC_HIDDEN_DIMS = [512, 256, 128]
-ACTIVATION         = "elu"
-INIT_NOISE_STD     = 1.0
+ACTIVATION = "elu"
+INIT_NOISE_STD = 1.0
 
 
-def build_runner_cfg(obs_size) -> dict:
-    """Строит конфиг OnPolicyRunner для RSL-RL 3.x.
+def build_runner_cfg(obs_size, normalize_obs=True) -> dict:
+    """Строит конфиг OnPolicyRunner для RSL-RL 6.0.0."""
 
-    Args:
-        obs_size: raw_env.observation_size — int или dict (асимметричные obs).
-
-    Returns:
-        Словарь, готовый для передачи в OnPolicyRunner(..., train_cfg=...).
-    """
     cfg = manipulation_params.rsl_rl_config(ENV_NAME).to_dict()
 
-    # Конвертируем старый формат playground (ключ «policy») в RSL-RL 3.x
-    # (отдельные ключи «actor» и «critic» с полем class_name).
-    print(f"{cfg=}")
-    policy = cfg.pop("policy", {})
+    cfg.pop("policy", None)
+    cfg.pop("empirical_normalization", None)
+
     cfg["actor"] = {
         "class_name": "rsl_rl.models.mlp_model.MLPModel",
         "hidden_dims": ACTOR_HIDDEN_DIMS,
         "activation": ACTIVATION,
+        "obs_normalization": normalize_obs,
         "distribution_cfg": {
             "class_name": "rsl_rl.modules.distribution.GaussianDistribution",
             "init_std": INIT_NOISE_STD,
+            "std_range": (0.05, 1.0) if normalize_obs else (1e-6, 1e6),
         },
     }
+
     cfg["critic"] = {
         "class_name": "rsl_rl.models.mlp_model.MLPModel",
         "hidden_dims": CRITIC_HIDDEN_DIMS,
         "activation": ACTIVATION,
+        "obs_normalization": normalize_obs,
     }
 
     if isinstance(obs_size, dict):
-        cfg["obs_groups"] = {"actor": ["state"], "critic": ["privileged_state"]}
+        cfg["obs_groups"] = {
+            "actor": ["state"],
+            "critic": ["privileged_state"],
+        }
     else:
-        cfg["obs_groups"] = {"actor": ["state"], "critic": ["state"]}
-    print(f"{cfg=}")
+        cfg["obs_groups"] = {
+            "actor": ["state"],
+            "critic": ["state"],
+        }
+
     return cfg

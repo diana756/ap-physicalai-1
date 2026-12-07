@@ -207,6 +207,30 @@ marimo/_lsp/
 __marimo__/
 
 # ── Проект: логи, чекпоинты, видео ──
+
+# Логи и временные результаты
 logs/
+
+# По умолчанию исключаем видео и чекпоинты
 *.mp4
 *.pt
+
+# Практика 2: разрешаем итоговые видео
+!practice_2/results/videos/
+!practice_2/results/videos/*.mp4
+
+# Практика 2: разрешаем папки экспериментов
+!practice_2/results/experiments/
+!practice_2/results/experiments/*/
+
+# Разрешаем конфигурации и итоговые сводки
+!practice_2/results/experiments/*/experiment_config.json
+!practice_2/results/experiments/*/training_summary.json
+
+# Разрешаем только финальные модели
+!practice_2/results/experiments/baseline/model_1000.pt
+!practice_2/results/experiments/max_iters_500/model_499.pt
+!practice_2/results/experiments/box_target_strong/model_1000.pt
+!practice_2/results/experiments/qpos_strong/model_1000.pt
+!practice_2/results/experiments/no_floor_collision_strong/model_1000.pt
+

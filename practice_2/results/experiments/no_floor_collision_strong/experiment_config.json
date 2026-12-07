@@ -1,0 +1,24 @@
+{
+  "experiment": "no_floor_collision_strong",
+  "environment": "PandaPickCube",
+  "device": "cuda:0",
+  "seed": 1,
+  "num_envs": 1024,
+  "max_iters": 1001,
+  "save_interval": 50,
+  "learning_rate": 0.001,
+  "obs_normalization": true,
+  "std_range": [
+    0.05,
+    1.0
+  ],
+  "reward_scales": {
+    "box_target": 8.0,
+    "gripper_box": 4.0,
+    "no_floor_collision": 2.5,
+    "robot_target_qpos": 0.3
+  },
+  "changes_from_baseline": {
+    "no_floor_collision": 2.5
+  }
+}

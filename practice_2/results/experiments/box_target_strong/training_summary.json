@@ -1,0 +1,7 @@
+{
+  "experiment": "box_target_strong",
+  "training_time_seconds": 1453.05,
+  "training_time_minutes": 24.22,
+  "final_checkpoint": "model_1000.pt",
+  "max_iters": 1001
+}

@@ -1,0 +1,7 @@
+{
+  "experiment": "max_iters_500",
+  "training_time_seconds": 796.17,
+  "training_time_minutes": 13.27,
+  "final_checkpoint": "model_499.pt",
+  "max_iters": 500
+}
